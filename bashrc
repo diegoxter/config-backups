@@ -207,8 +207,26 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export PATH="$PATH:$HOME/go/bin:/usr/local/go/bin:/usr/sbin:$HOME/Code/tools/bin"
+# Funciones cheveres
+
+link_path() {
+    if [ "$#" -ne 2 ]; then
+        echo "Uso: link_path ORIGEN DESTINO" >&2
+        return 2
+    fi
+
+    local origen destino
+
+    origen="$(realpath -m -- "$1")" || return 1
+    destino="$(realpath -m -- "$2")" || return 1
+
+    ln -s -- "$origen" "$destino"
+}
+
+export PATH="$PATH:$HOME/go/bin:/usr/local/go/bin:/usr/sbin:$HOME/Code/tools/bin:/snap/bin"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+. "$HOME/.local/bin/env"
