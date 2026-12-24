@@ -6,54 +6,26 @@
 
 ---@type LazySpec
 return {
-{
-  "ManuLinares/nvim-c3",
-  ft = { "c3", "c3i", "c3t" },
-  build = function() require("c3").update() end, -- (Optional) Auto-update binaries
-  config = true,
-},
- { "hiphish/rainbow-delimiters.nvim" },
- -- "kovisoft/slimv"
- -- a borrar??
- -- {
- --  "northgreen/nvlime",
- --  build = "make",
- --  dependencies = {
- --    "northgreen/parsley"
- --  },
- -- },
- -- a borrar?
- --
- --
- { "Olical/conjure",
-   ft = {
-   -- "clojure",
-   -- "fennel",
-   -- "janet",
-   -- "lisp"
-  }, -- etc
-   lazy = true,
-   init = function()
-      -- Set configuration options here
-      -- Uncomment this to get verbose logging to help diagnose internal Conjure issues
-      -- This is VERY helpful when reporting an issue with the project
-      vim.g["conjure#debug"] = true
-   end,
- },
-"github/copilot.vim",
-  -- == Examplddes of Adding Plugins ==
+  {
+    "ManuLinares/nvim-c3",
+    ft = { "c3", "c3i", "c3t" },
+    build = function() require("c3").update() end, -- (Optional) Auto-update binaries
+    config = true,
+  },
+  { "hiphish/rainbow-delimiters.nvim" },
+  "github/copilot.vim",
+  -- == Examples of Adding Plugins ==
 
+  "andweeb/presence.nvim",
+  {
+    "ray-x/lsp_signature.nvim",
+    event = "BufRead",
+    config = function() require("lsp_signature").setup() end,
+  },
 
-  -- "andweeb/presence.nvim",
-  -- {
-  --   "ray-x/lsp_signature.nvim",
-  --   event = "BufRead",
-  --   config = function() require("lsp_signature").setup() end,
-  -- },
-  --
-  -- -- == Examples of Overriding Plugins ==
-  --
-  -- -- customize dashboard options
+  -- == Examples of Overriding Plugins ==
+
+  -- customize dashboard options
   -- {
   --   "folke/snacks.nvim",
   --   opts = {
@@ -76,8 +48,7 @@ return {
   --     },
   --   },
   -- },
-  --
-  -- -- You can disable default plugins as follows:
+  -- You can disable default plugins as follows:
   -- { "max397574/better-escape.nvim", enabled = false },
   --
   -- -- You can also easily customize additional setup of plugins that is outside of the plugin's setup call

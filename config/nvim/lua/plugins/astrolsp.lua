@@ -22,8 +22,8 @@ return {
       format_on_save = {
         enabled = true, -- enable or disable format on save globally
         allow_filetypes = { -- enable format on save for specified filetypes only
-          "go",
-          "lua",
+          -- "go",
+          "lua"
         },
         ignore_filetypes = { -- disable format on save for specified filetypes
           -- "python",
@@ -41,21 +41,18 @@ return {
     -- enable servers that you already have installed without mason
     servers = {
       clangd = {
-        cmd = {
-  "clangd"
-}
+        cmd = {"clangd"}
       },
-      -- "alive_lsp"
     },
     -- customize language server configuration passed to `vim.lsp.config`
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
-     clangd = {
-    cmd = {
-      "clangd",
-      "--query-driver=/home/jieguin/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
-    },
-  },
+      clangd = {
+        cmd = {
+          "clangd",
+          "--query-driver=/home/jieguin/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
+        },
+      },
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
     },
     -- customize how language servers are attached
@@ -83,9 +80,7 @@ return {
           -- the rest of the autocmd options (:h nvim_create_autocmd)
           desc = "Refresh codelens (buffer)",
           callback = function(args)
-            if require("astrolsp").config.features.codelens then
-              vim.lsp.codelens.refresh({ bufnr = args.buf })
-            end
+            if require("astrolsp").config.features.codelens then vim.lsp.codelens.enable(true, { bufnr = args.buf }) end
           end,
         },
       },
