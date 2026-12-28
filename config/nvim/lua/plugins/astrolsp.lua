@@ -57,10 +57,30 @@ return {
         end,
       },
       esp_clangd = {
-        cmd = {
-          "/home/jiego/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd",
-          "--query-driver=/home/jiego/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
-        },
+        cmd = function(dispatchers, config)
+          local home = vim.env.HOME
+          local bins = vim.fn.glob(home .. "/.espressif/tools/esp-clangd/*/esp-clangd/bin/clangd", false, true)
+          local bin = bins[#bins]
+          if not bin then return nil end
+
+          local qd = table.concat({
+            home .. "/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
+            home .. "/.espressif/tools/xtensa-esp-elf/*/xtensa-esp-elf/bin/xtensa-*",
+          }, ",")
+
+          local args = {
+            bin,
+            "--query-driver=" .. qd,
+            "--header-insertion=iwyu",
+            "--background-index",
+          }
+
+          local build = (config.root_dir or vim.uv.cwd()) .. "/build"
+          if vim.uv.fs_stat(build .. "/compile_commands.json") then
+            table.insert(args, "--compile-commands-dir=" .. build)
+          end
+          return vim.lsp.rpc.start(args, dispatchers)
+        end,
         filetypes = { "c", "cpp" },
         root_dir = function(bufnr, on_dir)
           local root = vim.fs.root(bufnr, { "sdkconfig", "sdkconfig.defaults" })
