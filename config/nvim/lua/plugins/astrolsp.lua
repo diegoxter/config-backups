@@ -23,7 +23,7 @@ return {
         enabled = true, -- enable or disable format on save globally
         allow_filetypes = { -- enable format on save for specified filetypes only
           -- "go",
-          "lua"
+          "lua",
         },
         ignore_filetypes = { -- disable format on save for specified filetypes
           -- "python",
@@ -39,19 +39,33 @@ return {
       -- end
     },
     -- enable servers that you already have installed without mason
-    servers = {
-      clangd = {
-        cmd = {"clangd"}
-      },
-    },
+    servers = { "clangd", "esp_clangd" },
     -- customize language server configuration passed to `vim.lsp.config`
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
       clangd = {
         cmd = {
           "clangd",
-          "--query-driver=/home/jieguin/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
+          -- "--query-driver=/home/jiego/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
         },
+        root_dir = function(bufnr, on_dir)
+          -- Proyecto ESP: no activar el clangd normal
+          if vim.fs.root(bufnr, { "sdkconfig", "sdkconfig.defaults" }) then return end
+
+          local root = vim.fs.root(bufnr, { ".clangd", "compile_commands.json", ".git" })
+          if root then on_dir(root) end
+        end,
+      },
+      esp_clangd = {
+        cmd = {
+          "/home/jiego/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd",
+          "--query-driver=/home/jiego/.espressif/tools/riscv32-esp-elf/*/riscv32-esp-elf/bin/riscv32-esp-elf-*",
+        },
+        filetypes = { "c", "cpp" },
+        root_dir = function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, { "sdkconfig", "sdkconfig.defaults" })
+          if root then on_dir(root) end
+        end,
       },
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
     },
