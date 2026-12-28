@@ -1,0 +1,13 @@
+# Config global de clangd para proyectos ESP-IDF (RISC-V y Xtensa).
+# Retira retira flags que clang y gcc no entenderian del esp-idf
+CompileFlags:
+  BuiltinHeaders: QueryDriver
+  Remove:
+    - -mtune=esp-base
+    - -fno-shrink-wrap
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -fzero-init-padding-bits=*
+    - -fno-malloc-dce
+    - -mlongcalls
+    - -mtext-section-literals
