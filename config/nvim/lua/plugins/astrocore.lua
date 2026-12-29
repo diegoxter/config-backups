@@ -5,6 +5,7 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
+local home = vim.env.HOME
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -54,12 +55,12 @@ return {
         clipboard = {
           name = "win32yank-wsl",
           copy = {
-            ["+"] = "/home/jiego/Code/tools/bin/win32yank.exe -i --crlf",
-            ["*"] = "/home/jiego/Code/tools/bin/win32yank.exe -i --crlf",
+            ["+"] = home .. "/Code/tools/bin/win32yank.exe -i --crlf",
+            ["*"] = home .. "/Code/tools/bin/win32yank.exe -i --crlf",
           },
           paste = {
-            ["+"] = "/home/jiego/Code/tools/bin/win32yank.exe -o --lf",
-            ["*"] = "/home/jiego/Code/tools/bin/win32yank.exe -o --lf",
+            ["+"] = home .. "/Code/tools/bin/win32yank.exe -o --lf",
+            ["*"] = home .. "/Code/tools/bin/win32yank.exe -o --lf",
           },
           cache_enabled = 0,
         },
